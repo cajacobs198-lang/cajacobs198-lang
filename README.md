@@ -1,36 +1,39 @@
-## Chaim Jacobs · GTM engineer
+# Chaim Jacobs
 
-I build the systems that sit between a company's data, its CRM and its revenue team: enrichment, scoring, CRM sync, and AI tools that cite their sources instead of guessing.
+I’m a GTM engineer and former founder. I build AI and data systems for sales teams. I work with the people who use them, from the first conversation about a problem to deployment and support. Before joining GTM teams, I founded a B2B data company and onboarded its customers myself.
 
-### Start here
+My forward-deployed engineering work spans search, data quality and CRM integrations. The four examples below use public records or fictional data.
 
-**[sales-intelligence-mcp](https://github.com/cajacobs198-lang/sales-intelligence-mcp)**: an MCP server that lets an AI assistant answer questions about sales calls ("which B2B calls bring up procurement, and what was said?") with cited call IDs and line numbers. It uses SQLite full-text search with BM25 ranking and opens the database read-only with a time limit on every query. It treats transcript text as untrusted input, rebuilds databases atomically after checksum checks, and runs a full MCP integration test on Linux and macOS in CI.
+## [Sales Intelligence MCP](https://github.com/cajacobs198-lang/sales-intelligence-mcp)
 
-**[browser-profile-study](https://github.com/cajacobs198-lang/browser-profile-study)**: a reproducible experiment on whether websites show different content to different browsers. Booking.com offered mobile-only prices 8–9% lower on 4 of 8 matched hotel rates, and Python.org picks the installer from the User-Agent in 12 of 12 visits. It includes the capture scripts, the raw observations and an offline re-analysis. It also says plainly what the data can't show.
+**How can a rep check what a buyer actually said?** I built a read-only Python MCP server that searches sales calls with SQLite FTS5 and BM25. It returns a call ID and line number so a reader can check the source.
 
-### GTM reference implementations
+For example, the [procurement note](https://github.com/cajacobs198-lang/sales-intelligence-mcp/blob/main/demo/wiki/sales/procurement.md) says the buyer requested a retention policy and two customer references. You can verify both in [the second fictional call](https://github.com/cajacobs198-lang/sales-intelligence-mcp/blob/main/demo/calls.jsonl#L2).
 
-Small repos, one GTM problem each. Most run offline with mock providers or bundled sample data, so you can clone one and run it without API keys. The table shows which integrations call a real API and which are still mocked.
+The [offline evaluation](https://github.com/cajacobs198-lang/sales-intelligence-mcp/blob/main/evaluate.py) checks six fictional calls. All nine labeled searches returned the expected call and line first. Four negative queries returned no matches. The [integration test](https://github.com/cajacobs198-lang/sales-intelligence-mcp/blob/main/tests/test_mcp.py#L74-L127) starts the server, searches the corpus and checks the returned text against the underlying transcript.
 
-| Repo | Problem | Real integrations | Offline mode |
-| --- | --- | --- | --- |
-| [lead-enrichment-pipeline](https://github.com/cajacobs198-lang/lead-enrichment-pipeline) | Reconcile several enrichment vendors into one record that keeps provenance | Apollo, People Data Labs, Clearbit HTTP clients | Mock provider |
-| [ai-lead-scoring](https://github.com/cajacobs198-lang/ai-lead-scoring) | Rules + LLM lead scoring with a reason for each signal | Claude | Rules only |
-| [icp-finder](https://github.com/cajacobs198-lang/icp-finder) | Five seed customers in, ranked lookalike companies out | sentence-transformers or OpenAI embeddings, Claude re-rank | Bundled company list |
-| [hubspot-sync-engine](https://github.com/cajacobs198-lang/hubspot-sync-engine) | Postgres ↔ HubSpot sync with per-field conflict policies and an audit log | HubSpot CRM v3 API, webhook signature check | Mock HubSpot client |
-| [salesforce-dedupe-merge](https://github.com/cajacobs198-lang/salesforce-dedupe-merge) | Fuzzy account dedupe with a dry run and audit log before any merge | Salesforce (simple-salesforce), Claude tiebreaker | CSV input |
-| [personalized-outbound-engine](https://github.com/cajacobs198-lang/personalized-outbound-engine) | Cold emails that must cite a specific research signal | Claude (research sources are stubbed) | Fixture prospects |
-| [deliverability-monitor](https://github.com/cajacobs198-lang/deliverability-monitor) | Inbox vs. spam placement tracking per sending domain | SendGrid, Postmark (mailbox polling is mocked) | Mock sender + poller |
-| [warehouse-to-crm-rev-etl](https://github.com/cajacobs198-lang/warehouse-to-crm-rev-etl) | YAML-defined reverse ETL with incremental sync and schema-drift checks | None yet: adapter interface + mocks | Mock warehouse + CRM |
-| [meeting-prep-agent](https://github.com/cajacobs198-lang/meeting-prep-agent) | One-page pre-call brief from company and people research | None yet: planner loop + fixture tools | Fixture data |
-| [attribution-modeling-toolkit](https://github.com/cajacobs198-lang/attribution-modeling-toolkit) | First-touch, last-touch, linear, time-decay and Markov attribution side by side | n/a (pandas + Streamlit) | Synthetic touchpoints |
+## [FMCSA Carrier Outreach](https://github.com/cajacobs198-lang/fmcsa-carrier-outreach)
 
-Two repos include an architecture decision record in `docs/`: warehouse-to-crm-rev-etl (build vs. buy for reverse ETL) and meeting-prep-agent (LangGraph vs. a plain loop).
+**How do you find new carriers when the update date is missing?** My first filter missed recent registrations. In one produce-hauler search, accepting a recent registration date as evidence of freshness changed the result from 18 records to 127.
 
-### Stack
+The tool filters the public registry at the source, checks that every matching row arrived, merges duplicate records and flags ambiguous contacts for review. The [tests](https://github.com/cajacobs198-lang/fmcsa-carrier-outreach/blob/main/tests/test_contacts.py#L69-L103) cover missing dates, shared email addresses and incomplete downloads.
 
-Python first: FastAPI, SQLAlchemy, pydantic, pandas, Celery, the Anthropic SDK and the MCP Python SDK. SQLite or Postgres for state, Docker Compose where it helps.
+## [HubSpot Sync Engine](https://github.com/cajacobs198-lang/hubspot-sync-engine)
 
-### Contact
+**What happens when a CRM sync runs twice?** The worker hashes each company payload and keeps track of the last successful write. [Tests](https://github.com/cajacobs198-lang/hubspot-sync-engine/blob/main/tests/test_idempotency.py#L25-L43) verify that an unchanged record gets skipped and a changed one is sent again.
+
+This is a reference implementation tested with a mock client. The [integration notes](https://github.com/cajacobs198-lang/hubspot-sync-engine#known-limitations) cover what remains before connecting a live portal.
+
+## [Lead Enrichment Pipeline](https://github.com/cajacobs198-lang/lead-enrichment-pipeline)
+
+**Which employee count should a rep trust?** In the [sample conflict](https://github.com/cajacobs198-lang/lead-enrichment-pipeline/blob/main/tests/test_normalizer.py), one provider returns 8,500 and another returns 7,000. The service selects a value using a configurable provider ranking and saves the alternative alongside its source. A [timeout test](https://github.com/cajacobs198-lang/lead-enrichment-pipeline/blob/main/tests/test_api.py) checks that one failed lookup leaves the other provider’s results intact.
+
+## More work
+
+- [AI lead scoring](https://github.com/cajacobs198-lang/ai-lead-scoring) combines configurable rules with an optional Claude classifier.
+- [Browser profile study](https://github.com/cajacobs198-lang/browser-profile-study) compares matched hotel rates with paired screenshots and reproducible analysis.
+- [Writing](https://github.com/cajacobs198-lang/Writing) collects my essays on philosophy, go-to-market strategy and data modeling.
+
+## Contact
 
 [cajacobs198@gmail.com](mailto:cajacobs198@gmail.com)
