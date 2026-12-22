@@ -1,39 +1,32 @@
 # Chaim Jacobs
 
-I’m a GTM engineer and former founder. I build AI and data systems for sales teams. I work with the people who use them, from the first conversation about a problem to deployment and support. Before joining GTM teams, I founded a B2B data company and onboarded its customers myself.
+I’m a GTM engineer and former founder. I build software for sales teams, from the first conversation about a problem through deployment and support.
 
-My forward-deployed engineering work spans search, data quality and CRM integrations. The four examples below use public records or fictional data.
+At Revealbase I signed five customers at $30,000 a year each and built pipelines that processed hundreds of millions of records. More recently, I built agents to read 50,000+ lender replies a month and a search tool for roughly 1,000 sales calls.
 
-## [Sales Intelligence MCP](https://github.com/cajacobs198-lang/sales-intelligence-mcp)
+## Selected engineering work
 
-**How can a rep check what a buyer actually said?** I built a read-only Python MCP server that searches sales calls with SQLite FTS5 and BM25. It returns a call ID and line number so a reader can check the source.
+These public examples use fictional data or public records. The case studies below describe the systems I worked on professionally.
 
-For example, the [procurement note](https://github.com/cajacobs198-lang/sales-intelligence-mcp/blob/main/demo/wiki/sales/procurement.md) says the buyer requested a retention policy and two customer references. You can verify both in [the second fictional call](https://github.com/cajacobs198-lang/sales-intelligence-mcp/blob/main/demo/calls.jsonl#L2).
+| Project | Engineering question | Stack |
+| --- | --- | --- |
+| [Sales Intelligence MCP](https://github.com/cajacobs198-lang/sales-intelligence-mcp) | Can a rep check a claim against the exact line in a call? | Python, SQLite FTS5, MCP |
+| [TLO mTLS Proxy](https://github.com/cajacobs198-lang/tlo-mtls-proxy) | When could a retry cause a second billable lookup? | Node.js, SOAP, mutual TLS |
+| [FMCSA Carrier Outreach](https://github.com/cajacobs198-lang/fmcsa-carrier-outreach) | Which new carriers disappear when an update date is missing? | Python, SoQL |
+| [Lead Enrichment Pipeline](https://github.com/cajacobs198-lang/lead-enrichment-pipeline) | What should the CRM store when two providers disagree? | Python, FastAPI |
+| [JSON-LD CRM Schemas](https://github.com/cajacobs198-lang/jsonld-crm-schemas) | How do sales and billing share a customer identity across lifecycle stages? | JSON-LD, Python |
+| [Browser Profile Study](https://github.com/cajacobs198-lang/browser-profile-study) | Did paired desktop and mobile searches return the same hotel rates? | Python, JavaScript |
 
-The [offline evaluation](https://github.com/cajacobs198-lang/sales-intelligence-mcp/blob/main/evaluate.py) checks six fictional calls. All nine labeled searches returned the expected call and line first. Four negative queries returned no matches. The [integration test](https://github.com/cajacobs198-lang/sales-intelligence-mcp/blob/main/tests/test_mcp.py#L74-L127) starts the server, searches the corpus and checks the returned text against the underlying transcript.
+## Engineering case studies
 
-## [FMCSA Carrier Outreach](https://github.com/cajacobs198-lang/fmcsa-carrier-outreach)
+- [Moving sales call search from Slack to Claude](cases/calls-wiki.md)
+- [Turning lender replies into offers a rep can compare](cases/lender-replies.md)
+- [Replacing a failing document workflow in three weeks](cases/apex.md)
+- [Delivering a data product into five customers’ systems](cases/revealbase.md)
+- [Cleaning up Salesforce before an external audit](cases/salesforce.md)
 
-**How do you find new carriers when the update date is missing?** My first filter missed recent registrations. In one produce-hauler search, accepting a recent registration date as evidence of freshness changed the result from 18 records to 127.
+## Writing
 
-The tool filters the public registry at the source, checks that every matching row arrived, merges duplicate records and flags ambiguous contacts for review. The [tests](https://github.com/cajacobs198-lang/fmcsa-carrier-outreach/blob/main/tests/test_contacts.py#L69-L103) cover missing dates, shared email addresses and incomplete downloads.
+I studied philosophy at York University. I [write about classification, evidence and go-to-market strategy](https://github.com/cajacobs198-lang/Writing). A question I keep coming back to is [when two teams need different definitions of a customer](https://github.com/cajacobs198-lang/Writing/blob/main/why-a-whale-isnt-a-fish-and-what-that-means-for-your-data-model.md).
 
-## [HubSpot Sync Engine](https://github.com/cajacobs198-lang/hubspot-sync-engine)
-
-**What happens when a CRM sync runs twice?** The worker hashes each company payload and keeps track of the last successful write. [Tests](https://github.com/cajacobs198-lang/hubspot-sync-engine/blob/main/tests/test_idempotency.py#L25-L43) verify that an unchanged record gets skipped and a changed one is sent again.
-
-This is a reference implementation tested with a mock client. The [integration notes](https://github.com/cajacobs198-lang/hubspot-sync-engine#known-limitations) cover what remains before connecting a live portal.
-
-## [Lead Enrichment Pipeline](https://github.com/cajacobs198-lang/lead-enrichment-pipeline)
-
-**Which employee count should a rep trust?** In the [sample conflict](https://github.com/cajacobs198-lang/lead-enrichment-pipeline/blob/main/tests/test_normalizer.py), one provider returns 8,500 and another returns 7,000. The service selects a value using a configurable provider ranking and saves the alternative alongside its source. A [timeout test](https://github.com/cajacobs198-lang/lead-enrichment-pipeline/blob/main/tests/test_api.py) checks that one failed lookup leaves the other provider’s results intact.
-
-## More work
-
-- [AI lead scoring](https://github.com/cajacobs198-lang/ai-lead-scoring) combines configurable rules with an optional Claude classifier.
-- [Browser profile study](https://github.com/cajacobs198-lang/browser-profile-study) compares matched hotel rates with paired screenshots and reproducible analysis.
-- [Writing](https://github.com/cajacobs198-lang/Writing) collects my essays on philosophy, go-to-market strategy and data modeling.
-
-## Contact
-
-[cajacobs198@gmail.com](mailto:cajacobs198@gmail.com)
+[Email me](mailto:cajacobs198@gmail.com)
