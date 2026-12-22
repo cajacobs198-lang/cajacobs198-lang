@@ -12,6 +12,7 @@ These public examples use fictional data or public records. The case studies bel
 | --- | --- | --- |
 | [Sales Intelligence MCP](https://github.com/cajacobs198-lang/sales-intelligence-mcp) | Can a rep check a claim against the exact line in a call? | Python, SQLite FTS5, MCP |
 | [TLO mTLS Proxy](https://github.com/cajacobs198-lang/tlo-mtls-proxy) | When could a retry cause a second billable lookup? | Node.js, SOAP, mutual TLS |
+| [Warm TLS Pool](https://github.com/cajacobs198-lang/warm-tls-pool) | When do warm proxy tunnels to an enrichment provider stop saving time? | Python, asyncio, TLS |
 | [FMCSA Carrier Outreach](https://github.com/cajacobs198-lang/fmcsa-carrier-outreach) | Which new carriers disappear when an update date is missing? | Python, SoQL |
 | [Lead Enrichment Pipeline](https://github.com/cajacobs198-lang/lead-enrichment-pipeline) | What should the CRM store when two providers disagree? | Python, FastAPI |
 | [JSON-LD CRM Schemas](https://github.com/cajacobs198-lang/jsonld-crm-schemas) | How do sales and billing share a customer identity across lifecycle stages? | JSON-LD, Python |
