@@ -1,6 +1,6 @@
 # Moving sales call search from Slack to Claude
 
-At Gambit Security, a rep preparing for a meeting needed to know what the buyer had actually said. A summary could point to an issue, but the rep still needed a way to check the original wording.
+At a cybersecurity startup, reps preparing for meetings needed to know what buyers had actually said. A summary could point to an issue, but each rep still needed a way to check the original wording.
 
 ## Where the first version fell short
 

@@ -1,6 +1,6 @@
 # Cleaning up Salesforce before an external audit
 
-At Gambit Security, sales and marketing needed reliable account and contact records for segmentation and assignment. Counting duplicate rows alone would miss contacts that had lost their connection to an account.
+At a cybersecurity startup, sales and marketing needed reliable account and contact records for segmentation and assignment. Counting duplicate rows alone would miss contacts that had lost their connection to an account.
 
 ## Three separate cleanup decisions
 
