@@ -20,6 +20,7 @@ These public projects illustrate engineering problems in GTM systems, data infra
 | [JSON-LD CRM Schemas](https://github.com/cajacobs198-lang/jsonld-crm-schemas) | How do sales and billing share a customer identity across lifecycle stages? | JSON-LD, Python |
 | [Warm TLS Pool](https://github.com/cajacobs198-lang/warm-tls-pool) | When do warm proxy tunnels to an enrichment provider stop saving time? | Python, asyncio, TLS |
 | [Browser Profile Study](https://github.com/cajacobs198-lang/browser-profile-study) | Did paired desktop and mobile searches return the same hotel rates? | Python, JavaScript |
+| [1.Nf3 Opening Study](https://github.com/cajacobs198-lang/nf3-opening-study) | How much of White’s advantage does a rare chess opening move cost? | Python, Stockfish, Lichess |
 | [NAIC License Lookup](https://github.com/cajacobs198-lang/naic) | How can an application consolidate insurance producer licenses and appointments across states? | Node.js, Express, EJS |
 | [FMCSA Carrier Outreach](https://github.com/cajacobs198-lang/fmcsa-carrier-outreach) | Which new carriers disappear when an update date is missing? | Python, SoQL |
 
