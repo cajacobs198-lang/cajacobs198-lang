@@ -2,7 +2,7 @@
 
 I’m a GTM engineer and former founder. I build software for sales teams, from the first conversation about a problem through deployment and support.
 
-At Revealbase I signed five customers at $30,000 a year each and built pipelines that processed hundreds of millions of records. More recently, I built agents to read 50,000+ lender replies a month and a search tool for roughly 1,000 sales calls.
+At Revealbase I built pipelines that processed hundreds of millions of records. More recently, I built agents to read 50,000+ lender replies a month and a search tool for roughly 1,000 sales calls.
 
 ## Selected engineering work
 
