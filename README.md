@@ -41,6 +41,7 @@ The three supervised lead-scoring engines are synthetic demonstrations, not mode
 
 | Project | Engineering question | Stack |
 | --- | --- | --- |
+| [GraphCRM](https://github.com/cajacobs198-lang/graphcrm) | How can a CRM use anonymous pricing page visits to score an account without guessing who visited? | Python, JavaScript, optional Neo4j |
 | [HubSpot Sync Engine](https://github.com/cajacobs198-lang/hubspot-sync-engine) | How should a bidirectional sync resolve conflicting edits and avoid duplicate writes? | Python, FastAPI, SQLAlchemy |
 | [Salesforce Dedupe & Merge](https://github.com/cajacobs198-lang/salesforce-dedupe-merge) | How can fuzzy entity matching produce reviewable merge proposals without comparing every account pair? | Python, RapidFuzz, optional LLM |
 | [Warehouse-to-CRM Reverse ETL](https://github.com/cajacobs198-lang/warehouse-to-crm-rev-etl) | How do incremental syncs handle schema drift and preserve replayable state? | Python, YAML, SQLite |
