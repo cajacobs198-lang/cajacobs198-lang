@@ -28,4 +28,4 @@ I use fictional data, public records and mock services in these public examples.
 
 I studied philosophy at York University. My essay [Why a Whale Isn’t a Fish](https://github.com/cajacobs198-lang/Writing/blob/main/why-a-whale-isnt-a-fish-and-what-that-means-for-your-data-model.md) asks a question I keep running into in CRM design. When should sales and billing use different definitions of a customer?
 
-[Denologica](https://denologica.com) · [More essays](https://github.com/cajacobs198-lang/Writing) · [Email me](mailto:cajacobs198@gmail.com)
+[Denologica](https://denologica.com) · [More essays](https://github.com/cajacobs198-lang/Writing) · [Email me](mailto:chaim@denologica.com)
