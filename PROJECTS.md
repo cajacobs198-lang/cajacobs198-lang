@@ -6,6 +6,7 @@
 
 | Project | Question | Built with |
 | --- | --- | --- |
+| [CRM Explorer](https://github.com/cajacobs198-lang/crm-explorer) | Why can a brand-new listing show 10 days on market, and what else depends on that field? | JavaScript, Python, Salesforce metadata |
 | [Sales Intelligence MCP](https://github.com/cajacobs198-lang/sales-intelligence-mcp) | Which transcript line supports the rep’s conclusion? | Python, SQLite FTS5, MCP |
 | [FMCSA Carrier Outreach](https://github.com/cajacobs198-lang/fmcsa-carrier-outreach) | Which new carriers disappear when a record has no update date? | Python, SoQL |
 | [GraphCRM](https://github.com/cajacobs198-lang/graphcrm) | How should an anonymous visit affect an account score and the people a rep can contact? | Python, JavaScript, optional Neo4j |

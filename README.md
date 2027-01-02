@@ -15,6 +15,7 @@ I use fictional data, public records and mock services in these public examples.
 
 | Project | What you can try |
 | --- | --- |
+| [CRM Explorer](https://github.com/cajacobs198-lang/crm-explorer) | Trace why a brand-new Salesforce listing shows 10 days on market, from a field default through a flow, Apex and a formula to the badge a rep sees. [Try it in your browser](https://denologica.com/crm-explorer). |
 | [Sales Intelligence MCP](https://github.com/cajacobs198-lang/sales-intelligence-mcp) | Trace a pricing objection to the exact transcript line and compare three search methods. |
 | [FMCSA Carrier Outreach](https://github.com/cajacobs198-lang/fmcsa-carrier-outreach) | See why a date filter missed 109 carriers and how to catch it. |
 | [GraphCRM](https://github.com/cajacobs198-lang/graphcrm) | Add an anonymous pricing visit, inspect the account score and withdraw permission for a queued follow-up. |
